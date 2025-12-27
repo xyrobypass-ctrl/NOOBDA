@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetMaster Admin Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-active { background: #4f46e5; border-right: 4px solid white; color: white; }
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-900">
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-900 text-white fixed h-full z-20 transition-all duration-300">
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-indigo-600 rounded-lg">
+                        <i data-lucide="layout-grid" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight uppercase italic">BetMaster</span>
+                </div>
+                <p class="text-[10px] mt-2 text-slate-400 font-bold tracking-widest uppercase">Admin Terminal v2.0</p>
+            </div>
+
+            <nav class="mt-8">
+                <a href="#" onclick="showSection('dashboard')" id="nav-dashboard" class="sidebar-item flex items-center space-x-3 px-6 py-4 hover:bg-slate-800 transition-all sidebar-active">
+                    <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="#" onclick="showSection('markets')" id="nav-markets" class="sidebar-item flex items-center space-x-3 px-6 py-4 hover:bg-slate-800 transition-all text-slate-400">
+                    <i data-lucide="trophy" class="w-5 h-5"></i>
+                    <span class="font-medium">Live Markets</span>
+                </a>
+                <a href="#" onclick="showSection('users')" id="nav-users" class="sidebar-item flex items-center space-x-3 px-6 py-4 hover:bg-slate-800 transition-all text-slate-400">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span class="font-medium">User Center</span>
+                </a>
+                <a href="#" onclick="showSection('finances')" id="nav-finances" class="sidebar-item flex items-center space-x-3 px-6 py-4 hover:bg-slate-800 transition-all text-slate-400">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span class="font-medium">Accounting</span>
+                </a>
+            </nav>
+
+            <div class="absolute bottom-0 w-full p-6 border-t border-slate-800">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-bold">A</div>
+                    <div>
+                        <p class="text-sm font-bold">Head Admin</p>
+                        <p class="text-xs text-green-400 flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-1"></span> Online
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Body -->
+        <main class="flex-1 ml-64 p-8">
+            <!-- Header -->
+            <header class="flex justify-between items-center mb-8">
+                <h1 id="page-title" class="text-3xl font-extrabold tracking-tight">System Overview</h1>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 text-slate-400"></i>
+                        <input type="text" placeholder="Search bets, users..." class="pl-10 pr-4 py-2 border rounded-xl bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-64 text-sm">
+                    </div>
+                    <button class="p-2 bg-white border rounded-xl hover:bg-gray-50 relative">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <div id="section-dashboard" class="content-section">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between">
+                            <p class="text-sm font-semibold text-slate-500">Gross Revenue</p>
+                            <i data-lucide="dollar-sign" class="text-emerald-500 w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold mt-2">$84,120.00</h2>
+                        <p class="text-xs text-emerald-600 font-bold mt-2">+14% from last week</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between">
+                            <p class="text-sm font-semibold text-slate-500">Active Bets</p>
+                            <i data-lucide="activity" class="text-blue-500 w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold mt-2">1,248</h2>
+                        <p class="text-xs text-blue-600 font-bold mt-2">Live traffic high</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between">
+                            <p class="text-sm font-semibold text-slate-500">Net Liability</p>
+                            <i data-lucide="alert-triangle" class="text-amber-500 w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold mt-2 text-red-500">$12,400.00</h2>
+                        <p class="text-xs text-amber-600 font-bold mt-2">Payout exposure alert</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between">
+                            <p class="text-sm font-semibold text-slate-500">Platform Health</p>
+                            <i data-lucide="shield-check" class="text-indigo-500 w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold mt-2 text-indigo-600">99.9%</h2>
+                        <p class="text-xs text-slate-500 font-bold mt-2">All systems stable</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                        <h3 class="font-bold text-lg mb-4">Recent High-Value Bets</h3>
+                        <div class="space-y-4" id="bet-ticker">
+                            <!-- JS Injection -->
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                        <h3 class="font-bold text-lg mb-4">Security Monitor</h3>
+                        <div class="p-4 rounded-xl border-l-4 border-red-500 bg-red-50">
+                            <p class="text-sm font-bold text-red-900">Fraud Detected</p>
+                            <p class="text-xs text-red-700 mt-1">IP matching detected for User #882 and #885. Possible multi-accounting.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Markets Section -->
+            <div id="section-markets" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Match / Event</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Home</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Draw</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Away</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="market-list" class="divide-y divide-slate-100">
+                            <!-- JS Injection -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="section-users" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Player</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Wallet</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Verification</th>
+                                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-list" class="divide-y divide-slate-100">
+                            <!-- JS Injection -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Finances Section -->
+            <div id="section-finances" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="font-bold text-lg mb-4">Financial Logs</h3>
+                    <p class="text-slate-500 text-sm italic">Detailed transaction history and accounting logs will appear here.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Data Structures
+        const markets = [
+            { id: 1, match: "Real Madrid vs Man City", home: 2.10, draw: 3.40, away: 2.85, status: 'Live' },
+            { id: 2, match: "Lakers vs Warriors", home: 1.85, draw: null, away: 1.95, status: 'Pre-Match' },
+            { id: 3, match: "Djokovic vs Alcaraz", home: 1.65, draw: null, away: 2.15, status: 'Live' }
+        ];
+
+        const users = [
+            { id: 101, name: "Alexander Pierce", email: "alex@test.com", balance: 5200.50, kyc: 'Verified' },
+            { id: 102, name: "Sarah Connor", email: "sarah@future.net", balance: 125.00, kyc: 'Pending' },
+            { id: 103, name: "John Wick", email: "baba@yaga.com", balance: 10.00, kyc: 'Rejected' }
+        ];
+
+        const bets = [
+            { user: "User #101", event: "Real Madrid vs Man City", amount: 500, type: "Home Win" },
+            { user: "User #224", event: "Lakers vs Warriors", amount: 1200, type: "Away Win" },
+            { user: "User #091", event: "Djokovic vs Alcaraz", amount: 250, type: "Home Win" }
+        ];
+
+        function init() {
+            lucide.createIcons();
+            renderDashboard();
+            renderMarkets();
+            renderUsers();
+        }
+
+        function renderDashboard() {
+            const container = document.getElementById('bet-ticker');
+            if(!container) return;
+            container.innerHTML = bets.map(bet => `
+                <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <div class="flex items-center space-x-3">
+                        <div class="p-2 bg-white rounded-lg shadow-sm">
+                            <i data-lucide="target" class="w-4 h-4 text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">${bet.event}</p>
+                            <p class="text-xs text-slate-500">${bet.user} placed ${bet.type}</p>
+                        </div>
+                    </div>
+                    <p class="text-sm font-black text-indigo-600">$${bet.amount}</p>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderMarkets() {
+            const container = document.getElementById('market-list');
+            if(!container) return;
+            container.innerHTML = markets.map(m => `
+                <tr class="hover:bg-slate-50 transition-all">
+                    <td class="px-6 py-4 font-bold text-sm">${m.match}</td>
+                    <td class="px-6 py-4"><input value="${m.home}" class="w-16 p-1 border rounded bg-white text-xs font-bold text-indigo-600"></td>
+                    <td class="px-6 py-4">${m.draw ? `<input value="${m.draw}" class="w-16 p-1 border rounded bg-white text-xs font-bold text-indigo-600">` : '-'}</td>
+                    <td class="px-6 py-4"><input value="${m.away}" class="w-16 p-1 border rounded bg-white text-xs font-bold text-indigo-600"></td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-1 rounded-full text-[10px] font-black uppercase ${m.status === 'Live' ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-slate-600'}">
+                            ${m.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderUsers() {
+            const container = document.getElementById('user-list');
+            if(!container) return;
+            container.innerHTML = users.map(u => `
+                <tr class="hover:bg-slate-50 transition-all">
+                    <td class="px-6 py-4">
+                        <p class="text-sm font-bold text-slate-900">${u.name}</p>
+                        <p class="text-xs text-slate-500">${u.email}</p>
+                    </td>
+                    <td class="px-6 py-4 font-mono font-bold text-indigo-600 text-sm">$${u.balance.toFixed(2)}</td>
+                    <td class="px-6 py-4">
+                        <span class="text-xs font-bold ${u.kyc === 'Verified' ? 'text-green-600' : 'text-red-600'}">
+                            ${u.kyc}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <button class="text-xs font-bold text-indigo-600 hover:underline">Manage</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function showSection(id) {
+            // Hide all sections safely
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(s => s.classList.add('hidden'));
+
+            // Remove active styles from sidebar items safely
+            const navItems = document.querySelectorAll('.sidebar-item');
+            navItems.forEach(i => {
+                i.classList.remove('sidebar-active', 'bg-indigo-600', 'text-white');
+                i.classList.add('text-slate-400');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById('section-' + id);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            // Apply active styles to nav item
+            const navItem = document.getElementById('nav-' + id);
+            if (navItem) {
+                navItem.classList.add('sidebar-active');
+                navItem.classList.remove('text-slate-400');
+            }
+
+            // Update Page Title
+            const titles = { 
+                dashboard: 'System Overview', 
+                markets: 'Odds & Markets', 
+                users: 'User Directory', 
+                finances: 'Financial Logs' 
+            };
+            const titleElem = document.getElementById('page-title');
+            if (titleElem) {
+                titleElem.innerText = titles[id] || 'Admin Panel';
+            }
+
+            lucide.createIcons();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
